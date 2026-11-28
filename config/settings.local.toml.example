@@ -1,0 +1,13 @@
+# Copy this file to settings.local.toml and uncomment what you need.
+
+[sqlserver]
+# server   = 'localhost\SQLEXPRESS'
+# auth     = "sql"
+# username = "billing_app"
+# password = "change-me"
+
+[spark]
+# driver_memory = "6g"
+
+[ui]
+# rtl_mode = "manual"      # only if Persian looks wrong in the native default

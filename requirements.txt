@@ -1,0 +1,33 @@
+# Electricity Billing & Big Data Analytics - Python dependencies.
+# Install online:   pip install -r requirements.txt
+# Build offline cache (same OS / Python version as the target machine):
+#   pip wheel -r requirements.txt -w offline_wheels
+# Install offline:  pip install --no-index --find-links offline_wheels -r requirements.txt
+#
+# After the first fully working install, run `pip freeze > requirements.lock`
+# and keep that file: it records the exact versions that worked for you.
+
+# --- Big Data ---
+pyspark>=4.1,<4.2          # bundles the Spark jars (~450 MB); needs Java 17 or 21
+pandas>=2.2,<3             # capped below 3.0 until verified with PySpark
+numpy>=1.26,<3
+pyarrow>=15.0              # Parquet + fast Spark<->pandas conversion
+
+# --- Database ---
+pyodbc>=5.1
+
+# --- Data generation ---
+faker>=24.0
+
+# --- Charts ---
+matplotlib>=3.8
+
+# --- Persian / right-to-left support ---
+jdatetime>=5.0             # Jalali (Shamsi) calendar
+arabic-reshaper>=3.0       # joins Persian letters for Tk / Matplotlib
+python-bidi>=0.4.2         # right-to-left ordering
+
+# --- Utilities ---
+psutil>=5.9                # memory / system information
+tomli>=2.0; python_version < "3.11"
+pytest>=8.0

@@ -1,0 +1,157 @@
+# Parameters of the synthetic data generator (Phase 3). Everything here is SYNTHETIC and meant to be tuned.
+# Month numbers in the seasonality tables are Jalali months: 1 = Farvardin ... 12 = Esfand.
+
+[general]
+seed       = 20261122
+customers  = 100000
+months     = 12              # bills per customer (one per Jalali month)
+end_jalali = "1405/08"       # last billing month (the month of the sample bill)
+as_of      = "1405/09/01"    # "today" of the snapshot: a payment dated after this has not happened yet
+use_faker  = true            # names from Faker fa_IR when installed; built-in name lists otherwise
+
+[growth]
+annual = 0.03                # consumption grows 3 % per year (visible in the yearly trend)
+
+# Share of customers per category (must add up to 1).
+[category_share]
+RESIDENTIAL  = 0.86
+COMMERCIAL   = 0.09
+PUBLIC       = 0.02
+AGRICULTURAL = 0.02
+INDUSTRIAL   = 0.01
+
+# Consumption model per category, in kWh per 30 days.
+#   median_kwh_30d       typical customer; each customer = median x lognormal(sigma)
+#   monthly_noise        month-to-month random variation (lognormal sigma)
+#   seasonality          "climate" (curve of the customer's climate zone), "agricultural" or "flat"
+#   seasonality_exponent 1 = full curve, 0.5 = half as pronounced, 0 = flat
+#   climate_scaled       multiply by the climate factor below (hot regions use more)
+#   household_scaled     residential only: more people in the household, more consumption
+[consumption.RESIDENTIAL]
+median_kwh_30d = 240
+sigma = 0.45
+monthly_noise = 0.12
+seasonality = "climate"
+seasonality_exponent = 1.0
+climate_scaled = true
+household_scaled = true
+
+[consumption.COMMERCIAL]
+median_kwh_30d = 900
+sigma = 0.70
+monthly_noise = 0.15
+seasonality = "climate"
+seasonality_exponent = 0.8
+climate_scaled = true
+household_scaled = false
+
+[consumption.PUBLIC]
+median_kwh_30d = 1500
+sigma = 0.70
+monthly_noise = 0.12
+seasonality = "climate"
+seasonality_exponent = 0.7
+climate_scaled = true
+household_scaled = false
+
+[consumption.AGRICULTURAL]
+median_kwh_30d = 6000
+sigma = 0.70
+monthly_noise = 0.20
+seasonality = "agricultural"
+seasonality_exponent = 1.0
+climate_scaled = false
+household_scaled = false
+
+[consumption.INDUSTRIAL]
+median_kwh_30d = 25000
+sigma = 0.90
+monthly_noise = 0.10
+seasonality = "flat"
+seasonality_exponent = 0.0
+climate_scaled = false
+household_scaled = false
+
+[climate_factor]
+COLD           = 0.90
+TEMPERATE      = 1.00
+MODERATE_HUMID = 1.00
+HOT_DRY        = 1.15
+HOT_HUMID      = 1.35
+
+# Seasonal multiplier per Jalali month (Farvardin ... Esfand). Hot regions peak hard in summer (Tir, Mordad).
+[seasonality]
+TEMPERATE      = [0.90, 0.95, 1.12, 1.30, 1.32, 1.15, 0.95, 0.92, 0.98, 1.05, 1.03, 0.95]
+COLD           = [0.92, 0.95, 1.05, 1.15, 1.15, 1.05, 0.98, 1.00, 1.08, 1.18, 1.15, 1.00]
+MODERATE_HUMID = [0.95, 1.00, 1.15, 1.25, 1.28, 1.20, 1.00, 0.95, 0.95, 1.00, 0.98, 0.95]
+HOT_DRY        = [0.85, 1.00, 1.35, 1.65, 1.70, 1.45, 1.00, 0.80, 0.78, 0.85, 0.85, 0.80]
+HOT_HUMID      = [0.90, 1.10, 1.40, 1.75, 1.80, 1.55, 1.20, 0.85, 0.75, 0.80, 0.80, 0.85]
+AGRICULTURAL   = [0.80, 1.20, 1.60, 1.90, 1.90, 1.40, 0.90, 0.60, 0.50, 0.40, 0.40, 0.50]
+
+# Residential household size 1..7 (probabilities) and the effect of each extra person.
+[household]
+probabilities = [0.12, 0.24, 0.26, 0.24, 0.09, 0.04, 0.01]
+slope = 0.08                 # factor = 1 + slope x (people - 3)
+
+# Connection options per category: [phase, amperage, weight]. Contract power in kW = amperage x 0.2 x phase
+# (1 phase / 25 A = 5 kW, as on the sample bill).
+[connections]
+RESIDENTIAL  = [[1, 25, 0.62], [1, 32, 0.25], [1, 40, 0.08], [3, 25, 0.03], [3, 32, 0.02]]
+COMMERCIAL   = [[1, 25, 0.30], [1, 32, 0.20], [1, 40, 0.10], [3, 25, 0.15], [3, 32, 0.10], [3, 63, 0.15]]
+PUBLIC       = [[1, 32, 0.25], [1, 40, 0.15], [3, 32, 0.20], [3, 63, 0.25], [3, 100, 0.15]]
+AGRICULTURAL = [[3, 40, 0.40], [3, 63, 0.40], [3, 100, 0.20]]
+INDUSTRIAL   = [[3, 63, 0.35], [3, 100, 0.30], [3, 160, 0.20], [3, 250, 0.10], [3, 400, 0.05]]
+
+# Meter types: share of customers, and the chance that a bill is based on an estimated reading.
+[meters.SMART]
+share = 0.40
+estimated_probability = 0.01
+[meters.DIGITAL]
+share = 0.50
+estimated_probability = 0.05
+[meters.ANALOG]
+share = 0.10
+estimated_probability = 0.15
+
+# Reading day of the month is fixed per customer (their meter-reader route) with a small jitter each month.
+[reading]
+day_min = 3
+day_max = 26
+jitter  = 2
+
+# How customers pay. Each customer has one profile; on_time + late + unpaid = 1.
+[payment]
+on_time_gamma_shape = 2.0     # days after the reading when an on-time payment is made
+on_time_gamma_scale = 3.0
+late_geometric_p    = 0.12    # days after the due date for a late payment (mean about 8 days)
+late_max_days       = 120
+prepaid_share       = 0.04    # customers who pay in advance: their credit covers (almost) the whole bill
+
+[payment.profiles.punctual]
+share = 0.70
+on_time = 0.965
+late = 0.030
+unpaid = 0.005
+[payment.profiles.occasional]
+share = 0.20
+on_time = 0.65
+late = 0.28
+unpaid = 0.07
+[payment.profiles.delinquent]
+share = 0.10
+on_time = 0.25
+late = 0.30
+unpaid = 0.45
+
+# Injected unusual consumption. These are labelled in the Parquet files (not in SQL Server) so Phase 4 can
+# measure how well the Spark detector finds them.
+[anomalies]
+spike_bill_rate              = 0.003   # chance per bill of a one-off spike
+spike_multiplier             = [3.0, 8.0]
+zero_customer_rate           = 0.003   # a run of zero-consumption months (vacant, meter fault)
+zero_run_max_months          = 3
+sustained_high_customer_rate = 0.004   # from some month on, 2-4x the normal consumption (e.g. mining)
+sustained_high_multiplier    = [2.0, 4.0]
+sustained_drop_customer_rate = 0.003   # from some month on, 15-40 % of normal (e.g. meter tampering)
+sustained_drop_multiplier    = [0.15, 0.40]
+sustained_min_months         = 3       # a sustained anomaly lasts at least this many months

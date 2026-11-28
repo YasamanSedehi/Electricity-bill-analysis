@@ -1,0 +1,78 @@
+{
+  "_readme": [
+    "Tariff snapshot used by the billing engine, the data generator and the tests.",
+    "Every amount is in RIAL. Rates are integers (fixed point) so all arithmetic is exact.",
+    "'source' says where a block comes from:",
+    "  sample_bill = read directly from the bill the project owner provided (tariff 11010, period 1405/07/11 - 1405/08/08)",
+    "  calibrated  = a parameter fitted so the sample bill is reproduced to the rial (not an official rule)",
+    "  placeholder = NOT from the bill; replace with the real value when it is available",
+    "  synthetic   = invented for the other customer categories so the dataset has variety",
+    "Tier boundaries are on the 30-day normalised consumption (kWh per 30 days)."
+  ],
+  "snapshot": "1405-08 (single snapshot applied to every month of the synthetic data)",
+  "days_per_month": 30,
+  "payable_rounding_rial": 1000,
+  "due_days_after_reading": 11,
+
+  "fees": {
+    "_note": "Shared by all categories. calibrated = fitted to the sample bill; vat/levy percentages inferred from it.",
+    "subscription_deci_rial_per_kw_30d": 33016,
+    "fuel_milli_rial_per_kwh": 321534,
+    "vat_bp": 1000,
+    "levy_bp": 1000,
+    "insurance_rial_per_day": 200
+  },
+
+  "categories": {
+    "RESIDENTIAL": {
+      "name_fa": "خانگی",
+      "name_en": "Residential",
+      "tariff_code": "11010",
+      "activity_fa": "کلیه مصارف خانگی عادی",
+      "tiers": [
+        {"from_kwh": 0,   "to_kwh": 200,  "rate_rial": 5170,  "source": "sample_bill"},
+        {"from_kwh": 200, "to_kwh": 300,  "rate_rial": 19884, "source": "sample_bill"},
+        {"from_kwh": 300, "to_kwh": 400,  "rate_rial": 26000, "source": "placeholder"},
+        {"from_kwh": 400, "to_kwh": 600,  "rate_rial": 32000, "source": "placeholder"},
+        {"from_kwh": 600, "to_kwh": null, "rate_rial": 40000, "source": "placeholder"}
+      ]
+    },
+    "COMMERCIAL": {
+      "name_fa": "تجاری",
+      "name_en": "Commercial",
+      "tariff_code": null,
+      "activity_fa": "مصارف تجاری",
+      "tiers": [
+        {"from_kwh": 0,   "to_kwh": 500,  "rate_rial": 12000, "source": "synthetic"},
+        {"from_kwh": 500, "to_kwh": null, "rate_rial": 18000, "source": "synthetic"}
+      ]
+    },
+    "INDUSTRIAL": {
+      "name_fa": "صنعتی",
+      "name_en": "Industrial",
+      "tariff_code": null,
+      "activity_fa": "مصارف صنعتی",
+      "tiers": [
+        {"from_kwh": 0, "to_kwh": null, "rate_rial": 9000, "source": "synthetic"}
+      ]
+    },
+    "AGRICULTURAL": {
+      "name_fa": "کشاورزی",
+      "name_en": "Agricultural",
+      "tariff_code": null,
+      "activity_fa": "چاه‌های کشاورزی",
+      "tiers": [
+        {"from_kwh": 0, "to_kwh": null, "rate_rial": 3500, "source": "synthetic"}
+      ]
+    },
+    "PUBLIC": {
+      "name_fa": "عمومی و اداری",
+      "name_en": "Public and administrative",
+      "tariff_code": null,
+      "activity_fa": "مصارف عمومی و اداری",
+      "tiers": [
+        {"from_kwh": 0, "to_kwh": null, "rate_rial": 10000, "source": "synthetic"}
+      ]
+    }
+  }
+}

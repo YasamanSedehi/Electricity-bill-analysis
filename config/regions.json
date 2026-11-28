@@ -1,0 +1,43 @@
+{
+  "_readme": [
+    "Reference data for the 'regions' table and the synthetic data generator.",
+    "Province / city names are real. Everything else is SYNTHETIC and meant to be edited:",
+    "  pattern_kwh  = monthly consumption pattern (الگوی مصرف). Tehran = 200 is taken from the sample bill; the rest are invented by climate.",
+    "  weight       = relative share of customers in the province (roughly follows population; used by the generator).",
+    "  areas        = number of electricity areas (منطقه برق) created inside the province's city. Tehran's first area is 'بیهقی' (from the sample bill).",
+    "climate_zone is one of COLD, TEMPERATE, MODERATE_HUMID, HOT_DRY, HOT_HUMID."
+  ],
+  "provinces": [
+    {"province_fa": "آذربایجان شرقی", "city_fa": "تبریز", "climate_zone": "COLD", "pattern_kwh": 180, "weight": 5, "areas": 3},
+    {"province_fa": "آذربایجان غربی", "city_fa": "ارومیه", "climate_zone": "COLD", "pattern_kwh": 180, "weight": 4, "areas": 3},
+    {"province_fa": "اردبیل", "city_fa": "اردبیل", "climate_zone": "COLD", "pattern_kwh": 180, "weight": 2, "areas": 2},
+    {"province_fa": "اصفهان", "city_fa": "اصفهان", "climate_zone": "TEMPERATE", "pattern_kwh": 200, "weight": 6, "areas": 4},
+    {"province_fa": "البرز", "city_fa": "کرج", "climate_zone": "TEMPERATE", "pattern_kwh": 200, "weight": 4, "areas": 3},
+    {"province_fa": "ایلام", "city_fa": "ایلام", "climate_zone": "HOT_DRY", "pattern_kwh": 300, "weight": 1, "areas": 2},
+    {"province_fa": "بوشهر", "city_fa": "بوشهر", "climate_zone": "HOT_HUMID", "pattern_kwh": 400, "weight": 1, "areas": 2},
+    {"province_fa": "تهران", "city_fa": "تهران", "climate_zone": "TEMPERATE", "pattern_kwh": 200, "weight": 20, "areas": 8, "company_fa": "توزیع نیروی برق تهران بزرگ"},
+    {"province_fa": "چهارمحال و بختیاری", "city_fa": "شهرکرد", "climate_zone": "COLD", "pattern_kwh": 180, "weight": 1, "areas": 2},
+    {"province_fa": "خراسان جنوبی", "city_fa": "بیرجند", "climate_zone": "HOT_DRY", "pattern_kwh": 300, "weight": 1, "areas": 2},
+    {"province_fa": "خراسان رضوی", "city_fa": "مشهد", "climate_zone": "TEMPERATE", "pattern_kwh": 200, "weight": 8, "areas": 4},
+    {"province_fa": "خراسان شمالی", "city_fa": "بجنورد", "climate_zone": "COLD", "pattern_kwh": 180, "weight": 1, "areas": 2},
+    {"province_fa": "خوزستان", "city_fa": "اهواز", "climate_zone": "HOT_HUMID", "pattern_kwh": 400, "weight": 6, "areas": 4},
+    {"province_fa": "زنجان", "city_fa": "زنجان", "climate_zone": "COLD", "pattern_kwh": 180, "weight": 1, "areas": 2},
+    {"province_fa": "سمنان", "city_fa": "سمنان", "climate_zone": "HOT_DRY", "pattern_kwh": 300, "weight": 1, "areas": 2},
+    {"province_fa": "سیستان و بلوچستان", "city_fa": "زاهدان", "climate_zone": "HOT_DRY", "pattern_kwh": 300, "weight": 3, "areas": 3},
+    {"province_fa": "فارس", "city_fa": "شیراز", "climate_zone": "TEMPERATE", "pattern_kwh": 200, "weight": 6, "areas": 4},
+    {"province_fa": "قزوین", "city_fa": "قزوین", "climate_zone": "COLD", "pattern_kwh": 180, "weight": 2, "areas": 2},
+    {"province_fa": "قم", "city_fa": "قم", "climate_zone": "HOT_DRY", "pattern_kwh": 300, "weight": 2, "areas": 2},
+    {"province_fa": "کردستان", "city_fa": "سنندج", "climate_zone": "COLD", "pattern_kwh": 180, "weight": 2, "areas": 2},
+    {"province_fa": "کرمان", "city_fa": "کرمان", "climate_zone": "HOT_DRY", "pattern_kwh": 300, "weight": 4, "areas": 3},
+    {"province_fa": "کرمانشاه", "city_fa": "کرمانشاه", "climate_zone": "TEMPERATE", "pattern_kwh": 200, "weight": 2, "areas": 2},
+    {"province_fa": "کهگیلویه و بویراحمد", "city_fa": "یاسوج", "climate_zone": "TEMPERATE", "pattern_kwh": 200, "weight": 1, "areas": 2},
+    {"province_fa": "گلستان", "city_fa": "گرگان", "climate_zone": "MODERATE_HUMID", "pattern_kwh": 230, "weight": 2, "areas": 2},
+    {"province_fa": "گیلان", "city_fa": "رشت", "climate_zone": "MODERATE_HUMID", "pattern_kwh": 230, "weight": 3, "areas": 3},
+    {"province_fa": "لرستان", "city_fa": "خرم\u200cآباد", "climate_zone": "TEMPERATE", "pattern_kwh": 200, "weight": 2, "areas": 2},
+    {"province_fa": "مازندران", "city_fa": "ساری", "climate_zone": "MODERATE_HUMID", "pattern_kwh": 230, "weight": 4, "areas": 3},
+    {"province_fa": "مرکزی", "city_fa": "اراک", "climate_zone": "TEMPERATE", "pattern_kwh": 200, "weight": 2, "areas": 2},
+    {"province_fa": "هرمزگان", "city_fa": "بندرعباس", "climate_zone": "HOT_HUMID", "pattern_kwh": 400, "weight": 2, "areas": 2},
+    {"province_fa": "همدان", "city_fa": "همدان", "climate_zone": "COLD", "pattern_kwh": 180, "weight": 2, "areas": 2},
+    {"province_fa": "یزد", "city_fa": "یزد", "climate_zone": "HOT_DRY", "pattern_kwh": 300, "weight": 1, "areas": 2}
+  ]
+}

@@ -1,0 +1,45 @@
+# Electricity Billing & Big Data Analytics - default settings.
+#
+# Do NOT put passwords in this file. Copy settings.local.toml.example to
+# settings.local.toml and override only what you need; the local file is
+# git-ignored and is merged on top of these defaults.
+
+[paths]                       # relative paths are resolved from the project root
+data_dir    = "data"
+parquet_dir = "data/parquet"
+smoke_dir   = "data/smoke"
+log_dir     = "data/logs"
+fonts_dir   = "assets/fonts"
+vendor_dir  = "vendor"
+
+[sqlserver]
+server   = 'localhost'    # single quotes keep the backslash literal
+database = "ElectricityBilling"
+driver   = "ODBC Driver 18 for SQL Server"
+auth     = "windows"                 # "windows" (Trusted_Connection) or "sql"
+username = ""
+password = ""
+encrypt  = true
+trust_server_certificate = true      # required for local servers with self-signed certificates
+login_timeout_seconds    = 5
+
+[sqlserver.jdbc]                     # only used by the optional Spark JDBC demo
+host     = "localhost"
+port     = 1433
+jar_glob = "vendor/mssql-jdbc*.jar"
+
+[spark]
+app_name           = "ElectricityBillingAnalytics"
+master             = "local[*]"
+driver_memory      = "4g"
+shuffle_partitions = 8               # default 200 is far too many for one machine
+local_ip           = "127.0.0.1"     # keeps Spark working with no network at all
+ui_enabled         = true
+ui_port            = 4040
+
+[ui]
+language       = "fa"
+font_family    = "Vazirmatn"
+fallback_fonts = ["Tahoma", "Segoe UI", "DejaVu Sans"]
+rtl_mode       = "native"            # "native": Windows/Tk and Matplotlib >= 3.11 lay out Persian themselves (verified, Phase 1)
+                                     # "manual": reshape + bidi in Python (fallback for toolkits that do no layout)
